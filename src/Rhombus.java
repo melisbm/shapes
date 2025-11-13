@@ -1,12 +1,23 @@
 public class Rhombus {
 
-    public static void drawRhombus(int n){
-        drawUpperTriangle(n/2);
-        if (n % 2 != 0) System.out.println("*".repeat(n));
-        drawBottomTriangle(n/2);
+    private final int height;
+
+    public Rhombus(int height) {
+        if (height < 0 || height > 100) {
+            throw new IllegalArgumentException(
+                "Height must be between 0 and 100 (got " + height + ")"
+            );
+        }
+        this.height = height;
     }
 
-    private static void drawUpperTriangle(int n) {
+    public void drawRhombus(){
+        drawUpperTriangle(height/2);
+        if (height % 2 != 0) System.out.println("*".repeat(height));
+        drawBottomTriangle(height/2);
+    }
+
+    private void drawUpperTriangle(int n) {
 
         int spacesLength = n - 1;
 
@@ -15,7 +26,7 @@ public class Rhombus {
         }
     }
 
-    private static void drawBottomTriangle(int n) {
+    private void drawBottomTriangle(int n) {
 
         int rowLength = (n * 2) - 1;
 

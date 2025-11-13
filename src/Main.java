@@ -9,6 +9,7 @@ public class Main {
              System.out.println("1. Draw Triangle");
              System.out.println("2. Draw Square");
              System.out.println("3. Draw Rhombus");
+             System.out.println("4. ????");
              int option = sc.nextInt();
              switch(option){
                  case 0:
@@ -47,7 +48,8 @@ public class Main {
                      break;
                  case 3:
                      int h1 = sc.nextInt();
-                     Rhombus.drawRhombus(h1);
+                     Rhombus rhombus = new Rhombus(h1);
+                     rhombus.drawRhombus();
                      break;
              }
          }
