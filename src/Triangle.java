@@ -2,22 +2,43 @@ import java.util.*;
 
 public class Triangle {
 
-    public static void drawTriangle(int n) {
+    private final int height;
 
-        int spacesLength = n - 1;
+    public Triangle(int height){
+        this.height = height;
+    }
 
-        for (int i = 1; i <= n; i++) {
+    public void drawTriangle() {
+
+        int spacesLength = height - 1;
+
+        for (int i = 1; i <= height; i++) {
             System.out.println(" ".repeat(spacesLength--) + "*".repeat((i * 2) - 1));
         }
     }
 
-    public static void drawInvertedTriangle(int n) {
+    public void drawInvertedTriangle() {
 
-        int rowLength = (n * 2) - 1;
+        int rowLength = (height * 2) - 1;
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < height; i++) {
             System.out.println(" ".repeat(i) + "*".repeat(rowLength));
             rowLength -= 2;
+        }
+    }
+
+    public void drawHalfTriangle() {
+        String row = "";
+
+        for (int i = 0; i < height; i++) {
+            row += "*";
+            System.out.println(row);
+        }
+    }
+
+    public void drawInvertedHalfTriangle() {
+        for (int i = 0; i < height; i++) {
+            System.out.println("*".repeat(height - i));
         }
     }
 }
